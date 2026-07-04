@@ -1,32 +1,31 @@
 package com.example.e_marketing7.controller;
-import com.example.e_marketing7.model.Lists;
-import com.example.e_marketing7.model.user;
-import com.example.e_marketing7.repository.user_repository;
-import com.example.e_marketing7.service.user_service;
+import com.example.e_marketing7.entity.Listing;
+import com.example.e_marketing7.entity.User;
+import com.example.e_marketing7.repository.UserRepository;
+import com.example.e_marketing7.service.UserService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
-import com.example.e_marketing7.service.listings;
+import com.example.e_marketing7.service.ListingService;
 
 import java.util.List;
-import java.util.Optional;
 
 
 @Controller
 @RequestMapping("/user")
-public class user_controller {
+public class UserController {
 
 
     @Autowired
-    private user_service service;
+    private UserService service;
 
     @Autowired
-    private listings listing_service;
+    private ListingService listing_service;
 
    @Autowired
-   public user_repository repository;
+   public UserRepository repository;
 
     @GetMapping("/sign_up")
     public String sign_up(){
@@ -34,9 +33,9 @@ public class user_controller {
     }
 
     @PostMapping("/sign_up")
-    public String sign_up(user u,Model model){
+    public String sign_up(User u, Model model){
         service.save_user(u);
-        List<Lists> members=listing_service.get_all_members();
+        List<Listing> members=listing_service.get_all_members();
         model.addAttribute("members",members);
         return "index";
     }
@@ -53,7 +52,7 @@ public class user_controller {
                         HttpSession session){
 
        // Optional<user> u=repository.findByEmail(email);
-        user u1=service.login(email,password);
+        User u1=service.login(email,password);
         if(u1!=null){
             //login successfull
             session.setAttribute("role",u1.getRole());
