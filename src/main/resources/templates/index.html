@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Index</title>
+</head>
+<body>
+<table>
+    <thead>
+    <tr>
+
+        <th>ID</th>
+        <th>name</th>
+        <th>description</th>
+        <th>price</th>
+          <th>Action</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="item :${members}">
+     <td th:text="${item.id}" ></td>
+        <td th:text="${item.name}" ></td>
+        <td th:text="${item.description}" ></td>
+        <td th:text="${item.price}" ></td>
+        <td>  <a th:href="@{/listing/edit/{id}(id=${item.id})}">Edit</a>  </td>
+        <td>   <a th:href="@{/listing/delete/{id}(id=${item.id})}"> Delete</a>    </td>
+    </tr>
+
+
+    </tbody>
+
+</table>
+<a href="/listing/add">Add Listing</a>
+
+
+<div th:if="${error}" style="color:red;">
+    <p th:text="${error}"></p>
+</div>
+
+
+
+<div th:if="${error1}" style="color:red;">
+    <p th:text="${error1}"></p>
+</div>
+
+
+
+
+</body>
+</html>

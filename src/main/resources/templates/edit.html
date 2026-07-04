@@ -1,0 +1,41 @@
+
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>edit</title>
+</head>
+<body>
+
+<h2>Edit form</h2>
+<form method="post" action="/listing/update" th:object="${listing}">
+
+    <input type="hidden" th:field="*{id}" />
+    <div>
+        <label>Name :</label>
+        <input type="text"  name="name" th:value="${listing.name}"/>
+
+    </div>
+    <div>
+        <label>description :</label>
+        <input type="text" name="description" th:value="${listing.description}"/>
+
+
+
+    </div>
+
+    <div>
+        <label>price :</label>
+        <input type="text" name="price" th:value="${listing.price}"/>
+
+
+
+    </div>
+
+
+    <button type="submit">Update</button>
+
+
+
+</form>
+</body>
+</html>
