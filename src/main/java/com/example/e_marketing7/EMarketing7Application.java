@@ -6,8 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class EMarketing7Application {
 
-	public static void main(String[] args) {
-		SpringApplication.run(EMarketing7Application.class, args);
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(EMarketing7Application.class, args);
+    }
 }

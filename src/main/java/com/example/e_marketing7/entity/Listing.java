@@ -12,8 +12,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @Document(collection = "list")
 public class Listing {
 
-    @Id
-    private String id;
+    @Id private String id;
     private String name;
     private String description;
     private String price;
@@ -23,5 +22,4 @@ public class Listing {
         this.description = desc;
         this.price = price;
     }
-
 }

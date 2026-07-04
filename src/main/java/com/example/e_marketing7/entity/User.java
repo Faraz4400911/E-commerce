@@ -1,14 +1,12 @@
 package com.example.e_marketing7.entity;
 
-
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 @Document(collection = "user")
 public class User {
 
-    @Id
-    private String id;
+    @Id private String id;
     private String full_name;
 
     private String email;
@@ -24,9 +22,6 @@ public class User {
     public void setRole(String role) {
         this.role = role;
     }
-
-
-
 
     public String getId() {
         return id;
@@ -60,16 +55,11 @@ public class User {
         this.password = password;
     }
 
+    public User() {}
 
-
-    public User(){}
-
-    public User(String full_name, String email, String password){
-        this.full_name=full_name;
-        this.email=email;
-        this.password=password;
+    public User(String full_name, String email, String password) {
+        this.full_name = full_name;
+        this.email = email;
+        this.password = password;
     }
-
-
-
 }

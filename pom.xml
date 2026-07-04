@@ -80,9 +80,22 @@
 				<version>2.43.0</version>
 				<configuration>
 					<java>
-						<googleJavaFormat/>
+						<googleJavaFormat>
+							<version>1.25.2</version>
+							<style>AOSP</style>
+						</googleJavaFormat>
+						<removeUnusedImports />
+						<importOrder />
 					</java>
 				</configuration>
+				<executions>
+					<execution>
+						<goals>
+							<goal>apply</goal>
+						</goals>
+						<phase>process-sources</phase>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>
